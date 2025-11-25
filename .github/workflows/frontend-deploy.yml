@@ -37,6 +37,14 @@ jobs:
         with:
           path: ./frontend/dist
 
+      - name: Deploy to gh-pages branch as fallback (peaceiris)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./frontend/dist
+          publish_branch: gh-pages
+          keep_files: false
+
   deploy:
     needs: build-and-deploy
     runs-on: ubuntu-latest
