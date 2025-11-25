@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int       @id @default(autoincrement())
+  email         String    @unique
+  passwordHash  String
+  phone         String    @unique
+  role          String    @default("unverified") // unverified, verified, admin, banned
+  name          String?
+  bio           String?
+  avatarUrl     String?
+  posts         Post[]
+  comments      Comment[]
+  votes         Vote[]
+  refreshTokens RefreshToken[]
+  otps          OTP[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Post {
+  id          Int          @id @default(autoincrement())
+  title       String
+  description String
+  division    String
+  district    String
+  isAnonymous Boolean      @default(false)
+  isVerified  Boolean      @default(false)
+  verificationScore Float   @default(0)
+  images      PostImage[]
+  video       PostVideo?
+  author      User?        @relation(fields: [authorId], references: [id])
+  authorId    Int?
+  comments    Comment[]
+  votes       Vote[]
+  crimeTime   DateTime
+  postTime    DateTime     @default(now())
+}
+
+model PostImage {
+  id       Int    @id @default(autoincrement())
+  url      String
+  post     Post   @relation(fields: [postId], references: [id])
+  postId   Int
+}
+
+model PostVideo {
+  id       Int    @id @default(autoincrement())
+  url      String
+  post     Post   @relation(fields: [postId], references: [id])
+  postId   Int    @unique
+}
+
+model Comment {
+  id         Int    @id @default(autoincrement())
+  text       String
+  proofUrl   String
+  createdAt  DateTime @default(now())
+  author     User?     @relation(fields: [authorId], references: [id])
+  authorId   Int?
+  post       Post     @relation(fields: [postId], references: [id])
+  postId     Int
+  verified   Boolean  @default(false) // mark as verified by admin or via rules
+}
+
+model Vote {
+  id        Int    @id @default(autoincrement())
+  value     Int    // +1 or -1
+  user      User   @relation(fields: [userId], references: [id])
+  userId    Int
+  post      Post   @relation(fields: [postId], references: [id])
+  postId    Int
+}
+
+model RefreshToken {
+  id        Int    @id @default(autoincrement())
+  token     String @unique
+  user      User   @relation(fields: [userId], references: [id])
+  userId    Int
+  revoked   Boolean @default(false)
+  createdAt DateTime @default(now())
+}
+
+model OTP {
+  id        Int    @id @default(autoincrement())
+  code      String
+  user      User   @relation(fields: [userId], references: [id])
+  userId    Int
+  purpose   String // "verify_phone", "password_reset"
+  used      Boolean @default(false)
+  expiresAt DateTime
+}
