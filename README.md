@@ -41,6 +41,7 @@ This is a prototype intended for hackathon use. OTP, AI, and media handling are 
 A GitHub Actions workflow is included at `.github/workflows/frontend-deploy.yml` that builds the Vite frontend and deploys the `dist` output to GitHub Pages automatically when you push to `main`.
 
 Tip: After the first push you may need to enable Pages in your repo settings and choose `GitHub Pages` or confirm publishing from the `pages` environment which is created by the Action.
+	- If your site returns 404 or assets are missing, make sure the `base` field in Vite config is set to your repository name, e.g. `vite.config.js` base: '/Project-NSU/'.
 
 ## Deploying the backend
 
