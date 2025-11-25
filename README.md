@@ -1,5 +1,9 @@
 # Crime Reporter — Fullstack Hackathon Project
 
+[![Frontend Deploy](https://github.com/marufalkarim/Project-NSU/actions/workflows/frontend-deploy.yml/badge.svg)](https://github.com/marufalkarim/Project-NSU/actions/workflows/frontend-deploy.yml) [![Backend CI](https://github.com/marufalkarim/Project-NSU/actions/workflows/backend-deploy.yml/badge.svg)](https://github.com/marufalkarim/Project-NSU/actions/workflows/backend-deploy.yml)
+\
+[Visit site](https://marufalkarim.github.io/Project-NSU/)
+
 This workspace contains a backend (Node/Express/Prisma) and a minimal frontend (React + Vite) for the Crime Reporter app.
 
 ## Quick start

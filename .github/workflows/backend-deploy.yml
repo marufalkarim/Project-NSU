@@ -73,5 +73,14 @@ jobs:
             -d '{}' \
             | jq -r .deployId || true
 
+        - name: Deploy to Heroku (optional)
+          if: ${{ secrets.HEROKU_API_KEY && secrets.HEROKU_APP_NAME }}
+          uses: akhileshns/heroku-deploy@v3.12.12
+          with:
+            heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
+            heroku_app_name: ${{ secrets.HEROKU_APP_NAME }}
+            heroku_email: ${{ secrets.HEROKU_EMAIL }}
+            usedocker: true
+
       - name: Done
         run: echo "Backend workflow completed"
